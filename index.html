@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitya Sharma — Data Science Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E9EBE0;
+    --paper-deep:#DEE1D2;
+    --ink:#20301F;
+    --ink-soft:#4A5A44;
+    --sage:#5C7A5A;
+    --mustard:#C08A2E;
+    --rust:#A85A3B;
+    --line:#B9BFAB;
+    --max-w:920px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    line-height:1.6;
+    font-size:17px;
+  }
+  ::selection{background:var(--mustard); color:var(--paper);}
+  a{color:inherit;}
+  .wrap{max-width:var(--max-w); margin:0 auto; padding:0 28px;}
+  h1,h2,h3{font-family:'Fraunces', serif; color:var(--ink); font-weight:600;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--sage);
+  }
+
+  /* ---------- Header / nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(233,235,224,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .brand{font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:15px; letter-spacing:0.02em;}
+  .brand span{color:var(--mustard);}
+  nav ul{list-style:none; display:flex; gap:26px;}
+  nav a{
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+    text-decoration:none; color:var(--ink-soft);
+    transition:color .2s;
+  }
+  nav a:hover{color:var(--rust);}
+  .nav-toggle{display:none; background:none; border:none; cursor:pointer;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:88px 0 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .eyebrow{margin-bottom:18px;}
+  .hero h1{
+    font-size:clamp(40px, 7vw, 68px);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+    max-width:11ch;
+  }
+  .hero .role{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    color:var(--sage);
+    font-size:clamp(20px,3vw,26px);
+    margin-top:10px;
+  }
+  .hero p.lede{
+    max-width:52ch;
+    margin-top:26px;
+    color:var(--ink-soft);
+    font-size:18px;
+  }
+  .hero .actions{margin-top:34px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+    padding:12px 20px; border-radius:2px;
+    text-decoration:none; display:inline-block;
+    border:1px solid var(--ink);
+    transition:transform .15s, background .2s, color .2s;
+  }
+  .btn.primary{background:var(--ink); color:var(--paper);}
+  .btn.primary:hover{background:var(--rust); border-color:var(--rust); transform:translateY(-1px);}
+  .btn.ghost:hover{background:var(--ink); color:var(--paper); transform:translateY(-1px);}
+
+  .growth-line{width:100%; height:150px; margin-top:56px;}
+  .growth-line path{
+    fill:none; stroke:var(--sage); stroke-width:2;
+    stroke-linecap:round;
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    animation:draw 2.6s ease forwards .3s;
+  }
+  .growth-line circle{
+    opacity:0; animation:pop .5s ease forwards;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes pop{to{opacity:1;}}
+  @media (prefers-reduced-motion: reduce){
+    .growth-line path{animation:none; stroke-dashoffset:0;}
+    .growth-line circle{animation:none; opacity:1;}
+  }
+
+  /* ---------- Section shells ---------- */
+  section{padding:64px 0;}
+  section.divider{border-top:1px solid var(--line);}
+  .section-head{display:flex; align-items:baseline; gap:16px; margin-bottom:36px; flex-wrap:wrap;}
+  .section-head h2{font-size:30px;}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:48px;}
+  .about-grid p{color:var(--ink-soft); margin-bottom:14px;}
+  .field-notes{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    background:var(--paper-deep);
+    border:1px solid var(--line);
+    padding:20px;
+    color:var(--ink-soft);
+  }
+  .field-notes dt{color:var(--sage); margin-top:12px;}
+  .field-notes dt:first-child{margin-top:0;}
+  .field-notes dd{color:var(--ink);}
+
+  /* ---------- Projects ---------- */
+  .project{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:24px;
+    padding:28px 0;
+    border-top:1px solid var(--line);
+  }
+  .project:last-child{border-bottom:1px solid var(--line);}
+  .project .date{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--sage); padding-top:4px;}
+  .project h3{font-size:23px; margin-bottom:8px;}
+  .project p{color:var(--ink-soft); max-width:62ch;}
+  .tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px;
+    padding:4px 9px; border:1px solid var(--sage); color:var(--sage);
+    border-radius:2px;
+  }
+  .project-links{margin-top:14px; display:flex; gap:18px;}
+  .project-links a{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    text-decoration:none; color:var(--rust); border-bottom:1px solid var(--rust);
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:32px 28px;}
+  @media (min-width:900px){
+    .skills-grid{grid-template-columns:repeat(4, 1fr);}
+  }
+  .skill-group h4{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--mustard);
+    text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px;
+  }
+  .skill-group ul{list-style:none;}
+  .skill-group li{color:var(--ink-soft); padding:5px 0; border-bottom:1px dashed var(--line); font-size:15px;}
+
+  /* ---------- Certifications ---------- */
+  .certs{list-style:none;}
+  .certs li{
+    display:flex; justify-content:space-between; gap:20px;
+    padding:14px 0; border-top:1px dashed var(--line);
+    color:var(--ink-soft); font-size:15.5px;
+  }
+  .certs li:last-child{border-bottom:1px dashed var(--line);}
+  .certs .issuer{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--sage); white-space:nowrap;}
+
+  /* ---------- Contact / footer ---------- */
+  footer{padding:70px 0 50px; border-top:1px solid var(--line);}
+  footer h2{font-size:34px; max-width:14ch;}
+  footer p{color:var(--ink-soft); margin-top:14px; max-width:44ch;}
+  .contact-links{margin-top:30px; display:flex; gap:26px; flex-wrap:wrap;}
+  .contact-links a{
+    font-family:'IBM Plex Mono', monospace; font-size:14px;
+    text-decoration:none; color:var(--ink); border-bottom:1px solid var(--ink);
+    padding-bottom:2px;
+  }
+  .contact-links a:hover{color:var(--rust); border-color:var(--rust);}
+  .foot-note{margin-top:50px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:760px){
+    .about-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr 1fr;}
+    .project{grid-template-columns:1fr;}
+    nav ul{display:none;}
+  }
+  @media (max-width:480px){
+    .skills-grid{grid-template-columns:1fr;}
+  }
+
+  :focus-visible{outline:2px solid var(--rust); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">nitya<span>.</span>ds</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="eyebrow">Data Science &amp; Applications — IIT Madras</div>
+    <h1>Nitya Sharma</h1>
+    <div class="role">building things that learn, forecast, and recommend</div>
+    <p class="lede">
+      I'm a data science student who likes turning messy datasets into working systems —
+      recommendation engines, forecasting models, full-stack apps. Based in Hisar, Haryana.
+      I'm especially drawn to problems at the intersection of ranking, personalization, and
+      machine learning — where a good model has to meet a real user's intent.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">See the work</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+
+    <svg class="growth-line" viewBox="0 0 880 150" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,120 C60,120 90,60 140,68 C200,78 220,20 280,30 C340,40 360,100 420,95 C480,90 500,30 560,22 C620,14 650,80 710,70 C760,62 800,15 880,10" />
+      <circle cx="140" cy="68" r="4" fill="#C08A2E" style="animation-delay:1.0s"/>
+      <circle cx="420" cy="95" r="4" fill="#A85A3B" style="animation-delay:1.6s"/>
+      <circle cx="880" cy="10" r="5" fill="#5C7A5A" style="animation-delay:2.6s"/>
+    </svg>
+  </section>
+
+  <section class="divider" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">01</span>
+        <h2>About</h2>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>
+            I'm enrolled in the BS in Data Science and Applications program at IIT Madras
+            (2023 – 2027), specializing in both Data Science and Programming. Most of my
+            time goes into projects that connect theory to something usable: a recommender
+            system that actually recommends, a forecast that actually forecasts.
+          </p>
+          <p>
+            I've led teams through capstones with real businesses, competed in Kaggle
+            forecasting challenges, and shipped full-stack apps for real clients. Outside of
+            data and code, I spend time with plants, fitness, music, and writing — I write
+            occasionally on Medium, whenever a topic pulls me in enough to sit down and
+            unpack it.
+          </p>
+        </div>
+        <dl class="field-notes">
+          <dt>Program</dt>
+          <dd>BS Data Science &amp; Applications, IIT Madras</dd>
+          <dt>Timeline</dt>
+          <dd>Sept 2023 → 2027 (expected)</dd>
+          <dt>Focus</dt>
+          <dd>Data Science + Programming (dual specialization)</dd>
+          <dt>Based in</dt>
+          <dd>Hisar, Haryana, India</dd>
+          <dt>Looking for</dt>
+          <dd>Internships — Data Science / ML / Business Analytics</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="divider" id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">02</span>
+        <h2>Selected Projects</h2>
+      </div>
+
+      <div class="project">
+        <div class="date">May 2026 – Present</div>
+        <div>
+          <h3>SmartCart — AI-Powered Predictive Analytics &amp; Recommendation Engine</h3>
+          <p>
+            An AI-powered e-commerce analytics and recommendation engine built on 100K+ real
+            orders from the Olist Brazilian E-Commerce dataset. An XGBoost model handles
+            sales forecasting with engineered temporal, product-category, and customer-level
+            features, while a collaborative filtering engine generates personalized
+            recommendations from purchase history and review patterns — end to end, from raw
+            data ingestion to an interactive React dashboard.
+          </p>
+          <div class="tags">
+            <span class="tag">FastAPI</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">XGBoost</span>
+            <span class="tag">React</span>
+            <span class="tag">Collaborative Filtering</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/nitya-sha/SmartCart.git" target="_blank" rel="noopener">GitHub repository →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="date">Mar 2026</div>
+        <div>
+          <h3>Superstore Sales Performance Dashboard</h3>
+          <p>
+            Analyzed four years of retail sales data — 9,994 records across 21 features and
+            49 US states — surfacing that discounts above 20% consistently produce losses.
+            Built an RFM segmentation model classifying 793 customers into five behavioral
+            segments, then shipped a 4-page interactive Power BI dashboard with KPI cards,
+            geographic maps, and drill-downs for executive-level decisions.
+          </p>
+          <div class="tags">
+            <span class="tag">Power BI</span>
+            <span class="tag">DAX</span>
+            <span class="tag">RFM Segmentation</span>
+            <span class="tag">Statistical Analysis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="date">Sept – Dec 2025</div>
+        <div>
+          <h3>Cinema Audience Forecasting — End-to-End ML Pipeline</h3>
+          <p>
+            A Kaggle competition pipeline forecasting daily cinema audience counts across
+            multiple theatre locations, built on 214,046 records from eight raw data files.
+            Cleaned and merged the BookNow and CinePOS datasets, engineered 78 features
+            including lag variables and rolling statistics, then trained and tuned five
+            supervised models on a time-based split. The best model, Gradient Boosting,
+            reached R² = 0.7126 and RMSE = 17.80 — a ~16% improvement over baseline — and
+            produced 38,062 out-of-sample predictions.
+          </p>
+          <div class="tags">
+            <span class="tag">XGBoost</span>
+            <span class="tag">Gradient Boosting</span>
+            <span class="tag">Feature Engineering</span>
+            <span class="tag">Kaggle</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="date">June 2025</div>
+        <div>
+          <h3>Inventory Planning — Legacy Paint Retail Business</h3>
+          <p>
+            An IIT Madras BDM capstone with a real, 50-year-old family paint retail business.
+            Digitized six months of handwritten sales registers, applied ABC classification
+            across 50 SKUs — finding the top 16 drove 68.73% of revenue — and built a
+            seasonality model flagging demand peaks around festivals and identifying
+            dead-stock risk. Delivered as a full business intelligence report with
+            actionable recommendations for the client.
+          </p>
+          <div class="tags">
+            <span class="tag">ABC Classification</span>
+            <span class="tag">Seasonality Analysis</span>
+            <span class="tag">Real Client</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="date">Jan – Apr 2026</div>
+        <div>
+          <h3>Sri Caterers — Full-Stack AI Application</h3>
+          <p>
+            Led a 4-member agile team building a production-ready catering platform for a
+            real business, earning an S Grade — the highest academic distinction at IIT
+            Madras. Integrated a Google Gemini 2.5 Flash AI agent for customer interactions
+            and wrote a comprehensive Pytest suite to keep the app reliable under real use.
+          </p>
+          <div class="tags">
+            <span class="tag">Team Lead</span>
+            <span class="tag">Vue.js 3</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Gemini AI</span>
+            <span class="tag">S Grade</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="date">Jan – Apr 2026</div>
+        <div>
+          <h3>Quiz Platform — Multi-User Web App</h3>
+          <p>
+            A multi-user quiz platform with Chart.js analytics dashboards, giving each user a
+            visual breakdown of their performance over time. Performance reports run through
+            a Redis and Celery background pipeline, keeping the app responsive while reports
+            generate asynchronously.
+          </p>
+          <div class="tags">
+            <span class="tag">Vue.js</span>
+            <span class="tag">Flask</span>
+            <span class="tag">Redis</span>
+            <span class="tag">Celery</span>
+            <span class="tag">Chart.js</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="divider" id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">03</span>
+        <h2>Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4>Languages &amp; Tools</h4>
+          <ul>
+            <li>Python</li>
+            <li>SQL</li>
+            <li>Data Structures &amp; Algorithms</li>
+            <li>Git &amp; GitHub</li>
+            <li>Jupyter &amp; VS Code</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Machine Learning</h4>
+          <ul>
+            <li>Scikit-learn, XGBoost</li>
+            <li>Gradient Boosting, Random Forest</li>
+            <li>Collaborative Filtering</li>
+            <li>Time-Series Forecasting</li>
+            <li>Feature Engineering &amp; Tuning</li>
+            <li>Cross-Validation &amp; GridSearchCV</li>
+            <li>Model Evaluation (R², RMSE, MAE)</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Data &amp; Engineering</h4>
+          <ul>
+            <li>Pandas &amp; NumPy</li>
+            <li>FastAPI &amp; Flask</li>
+            <li>SQLite, SQLAlchemy, JWT Auth</li>
+            <li>Postman, Pytest</li>
+            <li>Power BI, Matplotlib, Seaborn</li>
+            <li>Redis &amp; Celery</li>
+            <li>Advanced Excel &amp; Google Sheets</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Collaboration &amp; Process</h4>
+          <ul>
+            <li>Agile Team Leadership</li>
+            <li>Cross-Functional Communication</li>
+            <li>Technical Documentation</li>
+            <li>Independent Remote Delivery</li>
+            <li>Analytical Problem Solving</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="divider" id="certifications">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">04</span>
+        <h2>Certifications</h2>
+      </div>
+      <ul class="certs">
+        <li><span>SQL — Basic, Intermediate &amp; Advanced</span><span class="issuer">HackerRank</span></li>
+        <li><span>Machine Learning Using Python</span><span class="issuer">Simplilearn</span></li>
+        <li><span>Numerical Computing &amp; Data Handling (NumPy + Pandas)</span><span class="issuer">IIT Madras Workshop</span></li>
+        <li><span>Data Visualization Using Matplotlib &amp; Seaborn</span><span class="issuer">IIT Madras Workshop</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <span class="eyebrow">05 — Get in touch</span>
+      <h2>Let's build something worth measuring.</h2>
+      <p>
+        Open to data science, ML, and business analytics internships. The fastest way to
+        reach me is email — happy to share more project detail, code, or a resume on request.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:nitya.hsr5@gmail.com">Email</a>
+        <a href="https://github.com/nitya-sha" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/nitya-sharma-4b1086308" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://medium.com/@nitya.hsr5" target="_blank" rel="noopener">Medium</a>
+      </div>
+      <div class="foot-note">Hisar, Haryana, India — updated 2026</div>
+    </div>
+  </footer>
+</main>
+
+</body>
+</html>
